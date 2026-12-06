@@ -72,10 +72,11 @@ final class FlashLightPlugin: WefterPlugin {
             do {
                 if rawLevel <= 0 {
                     device.torchMode = .off
+                    self.resolve(callback, data: ["on": false, "level": Float(0)])
                 } else {
                     try device.setTorchModeOn(level: rawLevel)
+                    self.resolve(callback, data: ["on": true, "level": rawLevel])
                 }
-                self.resolve(callback, data: self.stateData())
             } catch {
                 self.reject(callback, code: "TORCH_UNAVAILABLE", message: "Could not set the flash level: \(error.localizedDescription)")
             }
