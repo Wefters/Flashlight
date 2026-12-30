@@ -1,13 +1,24 @@
 {
   "name": "flash-light",
   "manifestVersion": 1,
-  "wefter": ">=1.0 <2",
-  "platforms": ["android", "ios"],
+  "wefter": ">=1.1 <2",
+  "platforms": [
+    "android",
+    "ios"
+  ],
   "permissions": {
     "android": [],
     "ios": {}
   },
-  "methods": ["isAvailable", "on", "off", "toggle", "getState"],
+  "methods": [
+    "isAvailable",
+    "on",
+    "off",
+    "toggle",
+    "getState"
+  ],
   "hooks": [],
-  "events": ["flash-light:changed"]
+  "events": [
+    "flash-light:changed"
+  ]
 }
